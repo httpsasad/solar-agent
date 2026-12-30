@@ -1,0 +1,12 @@
+services:
+  solar-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET: change-me-in-production
+      SEED_DEMO: "true"
+    volumes:
+      - solar-data:/app/data
+volumes:
+  solar-data:
